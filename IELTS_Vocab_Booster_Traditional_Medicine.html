@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Vocab Booster • Traditional Medicine</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+  --navy:#14324d; --blue:#1f6392; --blue-soft:#e8f1f8; --amber:#f5a524; --amber-soft:#fff5dc;
+  --green:#15803d; --green-soft:#e6f5eb; --red:#c2410c; --red-soft:#fdebe2;
+  --line:#dde6ee; --text:#1b2b3a; --muted:#5f7385; --bg:#f4f7fb; --stick:110px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; background:var(--bg); color:var(--text); font-size:17px; line-height:1.55; }
+
+/* Header + tabs */
+.top { position:sticky; top:0; z-index:100; background:var(--navy); color:#fff; box-shadow:0 2px 12px rgba(0,0,0,.15); }
+.top-inner { max-width:1100px; margin:0 auto; padding:12px 20px 6px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.brand { display:flex; align-items:center; gap:12px; }
+.brand-logo { width:42px; height:42px; border-radius:12px; background:var(--amber); color:var(--navy); display:flex; align-items:center; justify-content:center; font-size:1.25rem; }
+.brand-title { font-weight:800; letter-spacing:.05em; font-size:1.08rem; }
+.brand-sub { font-size:.8rem; opacity:.75; }
+.fb-link { color:var(--navy); background:var(--amber); padding:7px 16px; border-radius:999px; text-decoration:none; font-weight:600; font-size:.88rem; }
+.fb-link:hover { filter:brightness(1.05); }
+.tabs { max-width:1100px; margin:0 auto; padding:0 12px; display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; }
+.tabs::-webkit-scrollbar { display:none; }
+.tab { flex:0 0 auto; background:none; border:none; color:rgba(255,255,255,.68); padding:10px 14px; font:inherit; font-size:.92rem; font-weight:600; cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap; }
+.tab:hover { color:#fff; }
+.tab.active { color:#fff; border-bottom-color:var(--amber); }
+.tab i { margin-right:6px; }
+
+main { max-width:1100px; margin:0 auto; padding:26px 20px 90px; }
+.pane { display:none; }
+.pane.active { display:block; animation:fade .2s ease; }
+@keyframes fade { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+
+.pane-head { display:flex; justify-content:space-between; align-items:flex-end; gap:14px; flex-wrap:wrap; margin-bottom:18px; }
+.pane-title { font-size:1.45rem; font-weight:800; color:var(--navy); }
+.pane-desc { color:var(--muted); font-size:.93rem; max-width:640px; }
+.actions { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.score { font-weight:700; background:var(--blue-soft); color:var(--blue); padding:7px 14px; border-radius:999px; font-size:.9rem; }
+.btn { font:inherit; font-size:.9rem; font-weight:600; border-radius:999px; padding:8px 18px; cursor:pointer; border:1px solid var(--line); background:#fff; color:var(--blue); }
+.btn:hover { background:var(--blue-soft); }
+.btn.primary { background:var(--blue); color:#fff; border-color:var(--blue); }
+.btn.primary:hover { background:#174f76; }
+.btn:disabled { opacity:.45; cursor:not-allowed; }
+.pos { display:inline-block; font-size:.72rem; font-weight:700; background:var(--amber-soft); color:#94570a; padding:1px 9px; border-radius:20px; vertical-align:middle; }
+
+/* Learn */
+.search { width:100%; max-width:360px; padding:9px 16px; border-radius:999px; border:1px solid var(--line); font:inherit; font-size:.95rem; outline:none; background:#fff; }
+.search:focus { border-color:var(--blue); box-shadow:0 0 0 3px rgba(31,99,146,.12); }
+.vocab-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(440px, 1fr)); gap:16px; }
+@media (max-width:560px) { .vocab-grid { grid-template-columns:1fr; } }
+.card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px 20px; }
+.vc-head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding-bottom:10px; margin-bottom:10px; border-bottom:1px solid var(--line); }
+.vc-num { color:var(--muted); font-weight:700; font-size:.85rem; }
+.vc-word { font-size:1.45rem; font-weight:800; color:var(--navy); }
+.vc-ipa { color:var(--blue); }
+.say { background:var(--blue-soft); border:none; border-radius:50%; width:32px; height:32px; cursor:pointer; color:var(--blue); margin-left:auto; }
+.say:hover { background:var(--amber); color:var(--navy); }
+.say.small { width:24px; height:24px; font-size:.7rem; margin-left:4px; vertical-align:middle; }
+.vc-vi { font-weight:700; color:#a24d07; }
+.vc-def { color:var(--muted); font-size:.95rem; margin-bottom:6px; }
+.vc-label { font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); margin:12px 0 5px; }
+.vc-usage { padding-left:18px; font-size:.95rem; }
+.vc-usage li { margin-bottom:3px; }
+.vc-ex { border-left:3px solid var(--blue-soft); padding:2px 0 2px 12px; margin-bottom:8px; font-size:.95rem; }
+.vc-ex-vi { color:var(--muted); font-style:italic; font-size:.9rem; }
+.vc-syn { margin-top:10px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:.85rem; }
+.vc-syn span { background:var(--green-soft); color:var(--green); padding:2px 10px; border-radius:20px; }
+.vc-note { margin-top:10px; background:var(--amber-soft); border-radius:10px; padding:8px 12px; font-size:.88rem; }
+
+/* MCQ */
+.q-list { display:flex; flex-direction:column; gap:14px; }
+.q { background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px 20px; }
+.q-text { font-weight:600; margin-bottom:12px; font-size:1.05rem; }
+.q-num { color:var(--blue); font-weight:800; margin-right:6px; }
+.opts { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+@media (max-width:680px) { .opts { grid-template-columns:1fr; } }
+.opt { display:flex; gap:10px; align-items:flex-start; text-align:left; font:inherit; font-size:.95rem; background:#f8fafc; border:1.5px solid var(--line); border-radius:12px; padding:10px 14px; cursor:pointer; color:var(--text); }
+.opt:hover { border-color:var(--blue); background:var(--blue-soft); }
+.opt .key { flex:0 0 26px; height:26px; border-radius:50%; background:#fff; border:1px solid var(--line); display:inline-flex; align-items:center; justify-content:center; font-size:.8rem; font-weight:700; color:var(--muted); }
+.q.done .opt { cursor:default; }
+.q.done .opt:hover { border-color:var(--line); background:#f8fafc; }
+.q.done .opt:not(.right):not(.wrong) { opacity:.55; }
+.opt.right, .q.done .opt.right:hover { border-color:var(--green); background:var(--green-soft); }
+.opt.right .key { background:var(--green); color:#fff; border-color:var(--green); }
+.opt.wrong, .q.done .opt.wrong:hover { border-color:var(--red); background:var(--red-soft); }
+.opt.wrong .key { background:var(--red); color:#fff; border-color:var(--red); }
+.fb { margin-top:12px; padding:10px 14px; border-radius:12px; font-size:.9rem; line-height:1.65; }
+.fb.ok { background:var(--green-soft); }
+.fb.no { background:var(--red-soft); }
+.gap { display:inline-block; min-width:90px; border-bottom:2px solid #9fb6c8; text-align:center; }
+.gap.filled { color:var(--green); font-weight:700; border-bottom-color:var(--green); min-width:0; padding:0 4px; }
+
+/* Fill-in (word bank + inline slots) */
+.bank { position:sticky; top:var(--stick); z-index:50; background:#fff; border:1px solid var(--line); border-radius:16px; padding:12px 16px; margin-bottom:18px; box-shadow:0 8px 18px rgba(20,50,77,.08); }
+.bank-label { font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); margin-bottom:8px; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; }
+.chip { font:inherit; font-size:.95rem; font-weight:600; background:var(--blue); color:#fff; border:none; border-radius:10px; padding:6px 14px; cursor:grab; user-select:none; touch-action:none; box-shadow:0 2px 0 #134a70; }
+.chip:hover { background:#174f76; }
+.chip.used { background:#eef1f4; color:#aab4be; text-decoration:line-through; cursor:default; box-shadow:none; }
+.chip.dragging, .slot.dragging { opacity:.35; }
+.ghost { position:fixed; left:0; top:0; z-index:1000; pointer-events:none; background:var(--amber); color:var(--navy); font-weight:700; font-size:1rem; padding:7px 16px; border-radius:10px; box-shadow:0 12px 26px rgba(0,0,0,.28); white-space:nowrap; }
+body.is-dragging, body.is-dragging * { cursor:grabbing !important; user-select:none; }
+.items { display:flex; flex-direction:column; gap:10px; }
+.item { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 18px; }
+.item-line { display:flex; gap:12px; align-items:baseline; }
+.item-num { flex:0 0 28px; height:28px; border-radius:50%; background:var(--blue-soft); color:var(--blue); font-weight:700; font-size:.85rem; display:inline-flex; align-items:center; justify-content:center; }
+.item-body { line-height:2; }
+.slot { font:inherit; font-weight:700; display:inline-block; min-width:130px; padding:0 12px; margin:0 3px; border:none; border-bottom:2px dashed #9fb6c8; background:#f5f8fb; border-radius:6px 6px 0 0; color:var(--blue); cursor:pointer; text-align:center; line-height:1.8; }
+.slot.empty { color:#a9bccb; font-weight:500; }
+.slot:not(.empty) { cursor:grab; touch-action:none; }
+.slot.over { background:var(--amber-soft); border-bottom:2px solid var(--amber); transform:scale(1.06); }
+.slot.pop { animation:pop .25s; }
+@keyframes pop { 50% { transform:scale(1.1); } }
+.checked .slot { cursor:default; }
+.slot.right { background:var(--green-soft); border-bottom:2px solid var(--green); color:var(--green); cursor:default; }
+.slot.wrong { background:var(--red-soft); border-bottom:2px solid var(--red); color:var(--red); cursor:default; text-decoration:line-through; }
+.fix { color:var(--green); font-weight:700; margin-right:4px; }
+.def { color:var(--text); }
+.expl { margin-top:8px; margin-left:40px; padding:8px 12px; border-radius:10px; background:#f8fafc; font-size:.87rem; color:var(--muted); line-height:1.6; }
+.result { display:none; margin-top:18px; padding:14px 18px; border-radius:14px; font-weight:600; }
+.result.good { background:var(--green-soft); color:var(--green); }
+.result.mid { background:var(--amber-soft); color:#8a520a; }
+@media (max-width:560px) { .expl { margin-left:0; } .slot { min-width:100px; } .chip { font-size:.88rem; padding:5px 11px; } .bank { padding:10px 12px; } .top-inner { padding:10px 14px 4px; } .fb-link { padding:5px 12px; font-size:.8rem; } .brand-logo { width:34px; height:34px; font-size:1rem; } main { padding:18px 12px 80px; } .pane-title { font-size:1.2rem; } }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <div class="brand-logo"><i class="fas fa-bolt"></i></div>
+      <div><div class="brand-title">IELTS VOCAB BOOSTER</div><div class="brand-sub">Unit: Traditional Medicine · 27 từ vựng</div></div>
+    </div>
+    <a class="fb-link" href="https://www.facebook.com/nvtielts/" target="_blank"><i class="fab fa-facebook-f"></i> Nguyễn Văn Thắng</a>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button class="tab" data-tab="learn"><i class="fas fa-book-open"></i>Học từ</button>
+    <button class="tab" data-tab="mcqDef"><i class="fas fa-list-check"></i>Chọn nghĩa</button>
+    <button class="tab" data-tab="mcqFill"><i class="fas fa-spell-check"></i>Chọn từ</button>
+    <button class="tab" data-tab="matching"><i class="fas fa-link"></i>Nối nghĩa</button>
+    <button class="tab" data-tab="comp1"><i class="fas fa-pen"></i>Điền từ 1</button>
+    <button class="tab" data-tab="comp2"><i class="fas fa-pen"></i>Điền từ 2</button>
+    <button class="tab" data-tab="comp3"><i class="fas fa-pen"></i>Điền từ 3</button>
+    <button class="tab" data-tab="comp4"><i class="fas fa-pen"></i>Điền từ 4</button>
+  </nav>
+</div>
+
+<main id="main"></main>
+
+<script>
+// ======================== DATA ========================
+const W = [
+  { w: "indigenous", pos: "adj", ipa: "/ɪnˈdɪdʒənəs/", vi: "bản địa, bản xứ",
+    def: "belonging to a particular place rather than coming to it from somewhere else",
+    usage: ["<b>indigenous people / communities</b> – người / cộng đồng bản địa", "<b>indigenous to + nơi</b> – có nguồn gốc ở...", "<b>indigenous plants / species</b> – cây / loài bản địa"],
+    ex: [ { en: "Indigenous healers have used local plants for thousands of years.", vi: "Các thầy lang bản địa đã dùng cây cỏ địa phương hàng nghìn năm nay." },
+          { en: "The kiwi is indigenous to New Zealand.", vi: "Chim kiwi có nguồn gốc bản địa ở New Zealand." } ],
+    syn: ["native", "aboriginal", "local"],
+    note: "Trang trọng hơn <b>native</b>. Cấu trúc: <b>be indigenous to</b> + nơi chốn." },
+
+  { w: "oral", pos: "adj", ipa: "/ˈɔːrəl/", vi: "truyền miệng, bằng lời nói; thuộc về miệng",
+    def: "spoken rather than written; or connected with the mouth",
+    usage: ["<b>oral tradition / history</b> – truyền thống / lịch sử truyền miệng", "<b>an oral exam</b> – bài thi vấn đáp", "<b>oral health / hygiene</b> – sức khỏe / vệ sinh răng miệng"],
+    ex: [ { en: "Māori medical knowledge was passed down through oral tradition.", vi: "Tri thức y học của người Maori được truyền lại qua truyền thống truyền miệng." },
+          { en: "The test includes a written part and an oral part.", vi: "Bài kiểm tra gồm một phần viết và một phần vấn đáp." } ],
+    syn: ["spoken", "verbal", "unwritten"],
+    note: "Trái nghĩa: <b>written</b>. Đừng nhầm với <b>aural</b> (thuộc về tai) – phát âm gần giống." },
+
+  { w: "spiritual", pos: "adj", ipa: "/ˈspɪrɪtʃuəl/", vi: "thuộc về tâm linh, tinh thần",
+    def: "connected with the human spirit or religious beliefs, rather than with the body or physical things",
+    usage: ["<b>spiritual beliefs / values</b> – niềm tin / giá trị tâm linh", "<b>spiritual healing / well-being</b> – chữa lành / an lạc tinh thần", "<b>a spiritual leader</b> – lãnh đạo tinh thần"],
+    ex: [ { en: "In many cultures, healing has a spiritual as well as a physical side.", vi: "Ở nhiều nền văn hóa, việc chữa bệnh có cả khía cạnh tâm linh lẫn thể chất." },
+          { en: "The temple is the spiritual centre of the community.", vi: "Ngôi đền là trung tâm tâm linh của cộng đồng." } ],
+    syn: ["religious", "sacred", "non-material"],
+    note: "Trái nghĩa: <b>physical</b>, <b>material</b>. Danh từ: <b>spirit</b>, <b>spirituality</b>." },
+
+  { w: "remedy", pos: "n", ipa: "/ˈremədi/", vi: "phương thuốc, cách chữa; biện pháp khắc phục",
+    def: "a medicine or treatment that cures or relieves an illness; or a way of solving a problem",
+    usage: ["<b>a herbal / home / traditional remedy</b> – bài thuốc thảo dược / dân gian / cổ truyền", "<b>a remedy for sth</b> – cách chữa cho...", "<b>an effective remedy</b> – phương thuốc hiệu quả"],
+    ex: [ { en: "Ginger is a popular home remedy for nausea.", vi: "Gừng là một bài thuốc dân gian phổ biến chữa buồn nôn." },
+          { en: "There is no simple remedy for unemployment.", vi: "Không có cách giải quyết đơn giản cho nạn thất nghiệp." } ],
+    syn: ["cure", "treatment", "solution"],
+    note: "Cũng là động từ: <i>remedy a situation</i> = khắc phục tình hình. <b>remedy</b> thường là thuốc / cách chữa cụ thể; <b>therapy</b> là liệu trình điều trị." },
+
+  { w: "therapy", pos: "n", ipa: "/ˈθerəpi/", vi: "liệu pháp, sự trị liệu",
+    def: "treatment of an illness or problem, often over a long period and without surgery or drugs",
+    usage: ["<b>physical / speech therapy</b> – vật lý / ngôn ngữ trị liệu", "<b>undergo therapy</b> – trải qua liệu trình điều trị", "<b>music / art therapy</b> – liệu pháp âm nhạc / nghệ thuật"],
+    ex: [ { en: "She needed months of physical therapy after the accident.", vi: "Sau tai nạn, cô ấy cần nhiều tháng vật lý trị liệu." },
+          { en: "Music therapy can reduce anxiety in hospital patients.", vi: "Liệu pháp âm nhạc có thể giảm lo âu cho bệnh nhân nằm viện." } ],
+    syn: ["treatment", "healing", "rehabilitation"],
+    note: "Người trị liệu: <b>therapist</b>. Tính từ: <b>therapeutic</b> (có tác dụng chữa bệnh)." },
+
+  { w: "relieve", pos: "v", ipa: "/rɪˈliːv/", vi: "làm giảm, làm dịu (cơn đau, căng thẳng)",
+    def: "to make pain, worry or another unpleasant feeling less severe",
+    usage: ["<b>relieve pain / symptoms</b> – giảm đau / triệu chứng", "<b>relieve stress / pressure</b> – giảm căng thẳng / áp lực", "<b>be relieved (that)</b> – thấy nhẹ nhõm"],
+    ex: [ { en: "The leaves were chewed to relieve toothache.", vi: "Người ta nhai lá cây để giảm đau răng." },
+          { en: "Regular exercise helps relieve stress.", vi: "Tập thể dục đều đặn giúp giảm căng thẳng." } ],
+    syn: ["ease", "alleviate", "soothe"],
+    note: "Danh từ: <b>relief</b> (<i>pain relief</i> = giảm đau). Chính tả: rel<b>ie</b>ve." },
+
+  { w: "anatomy", pos: "n", ipa: "/əˈnætəmi/", vi: "giải phẫu học; cấu tạo cơ thể",
+    def: "the scientific study of the structure of the bodies of people or animals; or the structure of a body",
+    usage: ["<b>human anatomy</b> – giải phẫu người", "<b>study anatomy</b> – học giải phẫu", "<b>the anatomy of a bird</b> – cấu tạo cơ thể của chim"],
+    ex: [ { en: "Traditional healers had a detailed knowledge of human anatomy.", vi: "Các thầy lang truyền thống có hiểu biết chi tiết về cấu tạo cơ thể người." },
+          { en: "Medical students begin their training by studying anatomy.", vi: "Sinh viên y bắt đầu chương trình học bằng môn giải phẫu." } ],
+    syn: ["bodily structure", "physical make-up", "morphology"],
+    note: "Tính từ: <b>anatomical</b>. Nhấn âm 2: a-<b>NAT</b>-o-my." },
+
+  { w: "property", pos: "n", ipa: "/ˈprɒpəti/", vi: "đặc tính, tính chất (ngoài ra: tài sản)",
+    def: "a quality or characteristic that something has",
+    usage: ["<b>healing / medicinal properties</b> – đặc tính chữa bệnh / dược tính", "<b>antibacterial properties</b> – đặc tính kháng khuẩn", "<b>chemical / physical properties</b> – tính chất hóa học / vật lý"],
+    ex: [ { en: "Many native plants have powerful medicinal properties.", vi: "Nhiều loài cây bản địa có dược tính mạnh." },
+          { en: "Tea tree oil is known for its antiseptic properties.", vi: "Tinh dầu tràm trà nổi tiếng với đặc tính sát khuẩn." } ],
+    syn: ["quality", "characteristic", "attribute"],
+    note: "Với nghĩa này thường dùng số nhiều <b>properties</b>. Nghĩa thường gặp khác: tài sản, bất động sản." },
+
+  { w: "symptom", pos: "n", ipa: "/ˈsɪmptəm/", vi: "triệu chứng",
+    def: "a change in the body or mind that shows that a person has an illness",
+    usage: ["<b>symptoms of sth</b> – triệu chứng của...", "<b>show / develop symptoms</b> – có / xuất hiện triệu chứng", "<b>relieve symptoms</b> – làm giảm triệu chứng"],
+    ex: [ { en: "Common symptoms of flu include fever and a sore throat.", vi: "Triệu chứng thường gặp của cúm gồm sốt và đau họng." },
+          { en: "The plant was used to relieve the symptoms of a cold.", vi: "Loài cây này được dùng để làm giảm triệu chứng cảm lạnh." } ],
+    syn: ["sign", "indication", "manifestation"],
+    note: "Nghĩa bóng: <i>a symptom of a deeper problem</i> = biểu hiện của một vấn đề sâu xa hơn." },
+
+  { w: "guardian", pos: "n", ipa: "/ˈɡɑːdiən/", vi: "người bảo vệ, người gìn giữ; người giám hộ",
+    def: "a person who protects something; or a person who is legally responsible for a child",
+    usage: ["<b>guardian of traditions / knowledge</b> – người gìn giữ truyền thống / tri thức", "<b>legal guardian</b> – người giám hộ hợp pháp", "<b>parent or guardian</b> – cha mẹ hoặc người giám hộ"],
+    ex: [ { en: "Elders are seen as the guardians of traditional knowledge.", vi: "Các bậc cao niên được xem là người gìn giữ tri thức truyền thống." },
+          { en: "The form must be signed by a parent or guardian.", vi: "Đơn phải có chữ ký của cha mẹ hoặc người giám hộ." } ],
+    syn: ["protector", "keeper", "custodian"],
+    note: "Thành ngữ: <i>guardian angel</i> = thiên thần hộ mệnh." },
+
+  { w: "bury", pos: "v", ipa: "/ˈberi/", vi: "chôn, chôn cất",
+    def: "to put a dead body into the ground; or to hide something in the ground",
+    usage: ["<b>bury the dead</b> – chôn cất người chết", "<b>be buried in / at</b> – được chôn ở...", "<b>bury treasure</b> – chôn kho báu"],
+    ex: [ { en: "Sacred plants were sometimes buried with the dead.", vi: "Đôi khi các loài cây thiêng được chôn cùng người chết." },
+          { en: "The dog buried its bone in the garden.", vi: "Con chó chôn khúc xương trong vườn." } ],
+    syn: ["inter", "entomb", "hide"],
+    note: "Phát âm /ˈberi/ (giống <i>berry</i>). Danh từ: <b>burial</b> /ˈberiəl/." },
+
+  { w: "sacred", pos: "adj", ipa: "/ˈseɪkrɪd/", vi: "thiêng liêng, linh thiêng",
+    def: "connected with God or religion, and therefore deserving great respect",
+    usage: ["<b>a sacred place / site</b> – nơi linh thiêng", "<b>sacred to sb</b> – thiêng liêng đối với ai", "<b>sacred texts</b> – kinh sách thiêng"],
+    ex: [ { en: "Certain trees were considered sacred and could not be cut down.", vi: "Một số cây được coi là linh thiêng và không được chặt." },
+          { en: "The river is sacred to Hindus.", vi: "Dòng sông là nơi linh thiêng đối với người theo đạo Hindu." } ],
+    syn: ["holy", "blessed", "revered"],
+    note: "Phát âm 2 âm tiết: /ˈseɪ-krɪd/." },
+
+  { w: "infection", pos: "n", ipa: "/ɪnˈfekʃn/", vi: "sự nhiễm trùng, bệnh nhiễm trùng",
+    def: "a disease caused by bacteria or viruses getting into the body",
+    usage: ["<b>a bacterial / viral infection</b> – nhiễm khuẩn / nhiễm virus", "<b>an ear / chest infection</b> – viêm tai / viêm phổi", "<b>prevent / fight infection</b> – ngăn ngừa / chống nhiễm trùng"],
+    ex: [ { en: "Honey was applied to cuts to prevent infection.", vi: "Người ta bôi mật ong lên vết cắt để ngăn nhiễm trùng." },
+          { en: "Antibiotics do not work against viral infections.", vi: "Thuốc kháng sinh không có tác dụng với bệnh nhiễm virus." } ],
+    syn: ["contamination", "disease", "virus"],
+    note: "Động từ: <b>infect</b>. Tính từ: <b>infectious</b> (truyền nhiễm)." },
+
+  { w: "poison", pos: "n", ipa: "/ˈpɔɪzn/", vi: "chất độc",
+    def: "a substance that causes illness or death if it is swallowed, breathed in or touched",
+    usage: ["<b>a deadly poison</b> – chất độc chết người", "<b>rat poison</b> – thuốc diệt chuột", "<b>take poison</b> – uống thuốc độc"],
+    ex: [ { en: "Some plants are a medicine in small doses but a poison in large ones.", vi: "Một số loài cây là thuốc khi dùng liều nhỏ nhưng là chất độc khi dùng liều lớn." },
+          { en: "Hunters put poison on the tips of their arrows.", vi: "Thợ săn tẩm chất độc lên đầu mũi tên." } ],
+    syn: ["toxin", "venom", "toxic substance"],
+    note: "Tính từ: <b>poisonous</b>. <b>venom</b> = nọc độc (rắn, nhện). Cũng là động từ: <i>poison sb</i> = đầu độc." },
+
+  { w: "bark", pos: "n", ipa: "/bɑːk/", vi: "vỏ cây",
+    def: "the hard outer covering of a tree",
+    usage: ["<b>tree / willow bark</b> – vỏ cây / vỏ cây liễu", "<b>strip / peel the bark</b> – bóc vỏ cây", "<b>bark extract</b> – chiết xuất từ vỏ cây"],
+    ex: [ { en: "Willow bark was chewed to reduce pain and fever.", vi: "Người ta nhai vỏ cây liễu để giảm đau và hạ sốt." },
+          { en: "The bark of the cinchona tree was used to treat malaria.", vi: "Vỏ cây canh-ki-na từng được dùng để chữa sốt rét." } ],
+    syn: ["outer layer", "rind", "skin"],
+    note: "Đồng âm khác nghĩa: <b>bark</b> (v) = (chó) sủa. Trong ngữ cảnh y học cổ truyền, bark luôn là vỏ cây." },
+
+  { w: "wound", pos: "n", ipa: "/wuːnd/", vi: "vết thương",
+    def: "an injury to the body, especially a cut or hole in the skin",
+    usage: ["<b>a deep / open wound</b> – vết thương sâu / hở", "<b>clean / dress a wound</b> – rửa / băng vết thương", "<b>heal a wound</b> – chữa lành vết thương"],
+    ex: [ { en: "Crushed leaves were placed on the wound to stop the bleeding.", vi: "Lá giã nát được đắp lên vết thương để cầm máu." },
+          { en: "The nurse cleaned and dressed the wound.", vi: "Y tá rửa và băng vết thương." } ],
+    syn: ["injury", "cut", "gash"],
+    note: "Phát âm /wuːnd/. Đừng nhầm với <b>wound</b> /waʊnd/ – quá khứ của <i>wind</i> (cuộn, lên dây)." },
+
+  { w: "instruct", pos: "v", ipa: "/ɪnˈstrʌkt/", vi: "hướng dẫn, chỉ dẫn; yêu cầu",
+    def: "to tell someone to do something, especially officially; or to teach someone how to do something",
+    usage: ["<b>instruct sb to do sth</b> – yêu cầu / hướng dẫn ai làm gì", "<b>instruct sb in sth</b> – dạy ai về...", "<b>as instructed</b> – theo hướng dẫn"],
+    ex: [ { en: "The healer instructed the patient to drink the tea twice a day.", vi: "Thầy lang dặn bệnh nhân uống trà hai lần mỗi ngày." },
+          { en: "All staff are instructed in basic first aid.", vi: "Toàn bộ nhân viên đều được hướng dẫn sơ cứu cơ bản." } ],
+    syn: ["direct", "order", "teach"],
+    note: "Danh từ: <b>instruction(s)</b> (hướng dẫn sử dụng). Người hướng dẫn: <b>instructor</b>." },
+
+  { w: "be attributed to", pos: "phr", ipa: "/bi əˈtrɪbjuːtɪd tə/", vi: "được cho là do, được quy cho",
+    def: "to be considered to be caused by, or created by, someone or something",
+    usage: ["<b>be attributed to sth</b> – được cho là do...", "<b>can be attributed to</b> – có thể quy cho...", "Chủ động: <b>attribute A to B</b> – cho rằng A là do B"],
+    ex: [ { en: "The plant's healing effect is attributed to a chemical in its leaves.", vi: "Tác dụng chữa bệnh của cây được cho là nhờ một hoạt chất trong lá." },
+          { en: "The rise in obesity can be attributed to poor diet.", vi: "Tình trạng béo phì gia tăng có thể là do chế độ ăn uống kém." } ],
+    syn: ["be caused by", "be due to", "be credited to"],
+    note: "Rất hữu ích cho IELTS Writing để nói nguyên nhân. Danh từ <b>attribute</b> /ˈætrɪbjuːt/ = thuộc tính." },
+
+  { w: "colonization", pos: "n", ipa: "/ˌkɒlənaɪˈzeɪʃn/", vi: "sự thuộc địa hóa, sự xâm chiếm làm thuộc địa",
+    def: "the act of taking control of another country or area and sending people to live there",
+    usage: ["<b>European colonization</b> – sự xâm chiếm thuộc địa của châu Âu", "<b>the colonization of + nơi</b> – việc thuộc địa hóa...", "<b>before / after colonization</b> – trước / sau thời kỳ thuộc địa"],
+    ex: [ { en: "After colonization, many indigenous healing practices were banned.", vi: "Sau khi bị thuộc địa hóa, nhiều phương pháp chữa bệnh bản địa bị cấm." },
+          { en: "The colonization of Australia began in 1788.", vi: "Quá trình thuộc địa hóa nước Úc bắt đầu năm 1788." } ],
+    syn: ["settlement", "occupation", "conquest"],
+    note: "Anh-Anh cũng viết <b>colonisation</b>. Động từ: <b>colonize</b>; người: <b>colonist</b>." },
+
+  { w: "combat", pos: "v", ipa: "/ˈkɒmbæt/", vi: "chống lại, đấu tranh với",
+    def: "to try to stop something bad from happening or getting worse",
+    usage: ["<b>combat disease / crime / climate change</b> – chống bệnh tật / tội phạm / biến đổi khí hậu", "<b>combat the spread of sth</b> – ngăn chặn sự lây lan của...", "<b>measures to combat sth</b> – biện pháp chống lại..."],
+    ex: [ { en: "Scientists are testing the plant to see if it can combat infection.", vi: "Các nhà khoa học đang thử nghiệm loài cây để xem nó có thể chống nhiễm trùng không." },
+          { en: "The government launched a campaign to combat obesity.", vi: "Chính phủ phát động chiến dịch chống béo phì." } ],
+    syn: ["fight", "tackle", "counter"],
+    note: "Danh từ <b>combat</b> = trận chiến. Cụm đắt giá cho Task 2: <i>measures to combat + vấn đề</i>." },
+
+  { w: "statistics", pos: "n", ipa: "/stəˈtɪstɪks/", vi: "số liệu thống kê; môn thống kê",
+    def: "a collection of numbers that give information about something; or the science of collecting and analysing numbers",
+    usage: ["<b>official statistics</b> – số liệu chính thức", "<b>according to statistics</b> – theo thống kê", "<b>statistics show that...</b> – số liệu cho thấy..."],
+    ex: [ { en: "Statistics show that life expectancy among Māori is improving.", vi: "Số liệu cho thấy tuổi thọ của người Maori đang được cải thiện." },
+          { en: "According to official statistics, crime has fallen.", vi: "Theo số liệu chính thức, tội phạm đã giảm." } ],
+    syn: ["figures", "data", "numbers"],
+    note: "Nghĩa 'số liệu' đi với động từ số nhiều: <i>Statistics <b>show</b>...</i> Tính từ: <b>statistical</b>." },
+
+  { w: "ailment", pos: "n", ipa: "/ˈeɪlmənt/", vi: "bệnh nhẹ, chứng bệnh",
+    def: "an illness, usually one that is not very serious",
+    usage: ["<b>a minor / common ailment</b> – bệnh vặt / bệnh thường gặp", "<b>treat ailments</b> – chữa các chứng bệnh", "<b>stomach / skin ailments</b> – bệnh dạ dày / da"],
+    ex: [ { en: "Herbal remedies were used to treat everyday ailments such as colds.", vi: "Các bài thuốc thảo dược được dùng để chữa bệnh vặt hằng ngày như cảm lạnh." },
+          { en: "Back pain is one of the most common ailments among office workers.", vi: "Đau lưng là một trong những chứng bệnh phổ biến nhất ở dân văn phòng." } ],
+    syn: ["illness", "complaint", "disorder"],
+    note: "Trang trọng hơn <b>illness</b>, nhẹ hơn <b>disease</b>." },
+
+  { w: "rigorous", pos: "adj", ipa: "/ˈrɪɡərəs/", vi: "nghiêm ngặt, chặt chẽ, kỹ lưỡng",
+    def: "done very carefully and with great attention to detail",
+    usage: ["<b>rigorous testing / research</b> – thử nghiệm / nghiên cứu nghiêm ngặt", "<b>rigorous standards</b> – tiêu chuẩn khắt khe", "<b>rigorous training</b> – huấn luyện nghiêm khắc"],
+    ex: [ { en: "Traditional remedies should go through rigorous scientific testing.", vi: "Các bài thuốc cổ truyền nên được kiểm nghiệm khoa học nghiêm ngặt." },
+          { en: "Pilots undergo rigorous training before they can fly.", vi: "Phi công phải trải qua huấn luyện nghiêm khắc trước khi được bay." } ],
+    syn: ["thorough", "strict", "meticulous"],
+    note: "Trạng từ: <b>rigorously</b>. Danh từ: <b>rigour</b> (Anh) / <b>rigor</b> (Mỹ)." },
+
+  { w: "clinic", pos: "n", ipa: "/ˈklɪnɪk/", vi: "phòng khám, trạm y tế",
+    def: "a building or part of a hospital where people go for medical treatment or advice",
+    usage: ["<b>a health / medical clinic</b> – trạm y tế / phòng khám", "<b>a dental clinic</b> – phòng khám nha khoa", "<b>attend a clinic</b> – đến khám tại phòng khám"],
+    ex: [ { en: "Some clinics now offer both modern and traditional treatments.", vi: "Một số phòng khám hiện cung cấp cả phương pháp điều trị hiện đại lẫn truyền thống." },
+          { en: "She took her baby to the health clinic for a check-up.", vi: "Cô ấy đưa con đến trạm y tế để khám sức khỏe." } ],
+    syn: ["medical centre", "surgery", "health centre"],
+    note: "Tính từ: <b>clinical</b> (lâm sàng): <i>clinical trials</i> = thử nghiệm lâm sàng." },
+
+  { w: "incorporate", pos: "v", ipa: "/ɪnˈkɔːpəreɪt/", vi: "kết hợp, đưa vào, sáp nhập",
+    def: "to include something as part of something larger",
+    usage: ["<b>incorporate A into B</b> – đưa A vào B", "<b>incorporate ideas / suggestions</b> – tiếp thu ý tưởng / góp ý", "<b>incorporate exercise into your routine</b> – đưa tập luyện vào thói quen hằng ngày"],
+    ex: [ { en: "Some hospitals have incorporated traditional healing into patient care.", vi: "Một số bệnh viện đã đưa phương pháp chữa bệnh truyền thống vào chăm sóc bệnh nhân." },
+          { en: "Try to incorporate more vegetables into your diet.", vi: "Hãy cố gắng bổ sung nhiều rau hơn vào chế độ ăn." } ],
+    syn: ["include", "integrate", "combine"],
+    note: "Danh từ: <b>incorporation</b>. Trong kinh doanh: <i>incorporated</i> (Inc.) = công ty đã đăng ký pháp nhân." },
+
+  { w: "diagnosis", pos: "n", ipa: "/ˌdaɪəɡˈnəʊsɪs/", vi: "sự chẩn đoán",
+    def: "the act of identifying an illness or problem by examining someone or something",
+    usage: ["<b>make a diagnosis</b> – đưa ra chẩn đoán", "<b>early diagnosis</b> – chẩn đoán sớm", "<b>a diagnosis of + bệnh</b> – chẩn đoán mắc bệnh..."],
+    ex: [ { en: "Early diagnosis can save lives.", vi: "Chẩn đoán sớm có thể cứu sống nhiều người." },
+          { en: "Healers made a diagnosis by talking to the patient and examining the body.", vi: "Thầy lang chẩn đoán bằng cách trò chuyện với bệnh nhân và thăm khám cơ thể." } ],
+    syn: ["identification", "detection", "assessment"],
+    note: "Số nhiều: <b>diagnoses</b> /-siːz/. Động từ: <b>diagnose</b>." },
+
+  { w: "widespread", pos: "adj", ipa: "/ˈwaɪdspred/", vi: "phổ biến, lan rộng",
+    def: "existing or happening in many places or among many people",
+    usage: ["<b>widespread use / support / belief</b> – sự sử dụng / ủng hộ / niềm tin rộng rãi", "<b>widespread damage</b> – thiệt hại trên diện rộng", "<b>become widespread</b> – trở nên phổ biến"],
+    ex: [ { en: "The use of herbal medicine is still widespread in many countries.", vi: "Việc dùng thuốc thảo dược vẫn phổ biến ở nhiều nước." },
+          { en: "The storm caused widespread damage.", vi: "Cơn bão gây thiệt hại trên diện rộng." } ],
+    syn: ["common", "extensive", "prevalent"],
+    note: "Cụm hay cho Writing: <i>There is widespread concern about...</i>" }
+];
+const MAP = {};
+W.forEach((x, i) => { x.i = i; MAP[x.w] = x; });
+// Nhóm gần nghĩa: không làm phương án nhiễu cho nhau ở bài Chọn nghĩa
+const FAM = { remedy: 'treat', therapy: 'treat', ailment: 'ill', infection: 'ill', symptom: 'ill' };
+W.forEach(x => { x.fam = FAM[x.w] || null; });
+
+const fillItems = [
+  { s: "Aspirin was first made from a substance found in the ______ of willow trees.", a: "bark", o: ["bark", "wound", "anatomy", "clinic"], vi: "Aspirin ban đầu được làm từ một chất có trong vỏ cây liễu." },
+  { s: "The doctor gave me some tablets to ______ the pain.", a: "relieve", o: ["relieve", "bury", "instruct", "incorporate"], vi: "Bác sĩ cho tôi vài viên thuốc để giảm đau." },
+  { s: "Loss of taste is a common ______ of COVID-19.", a: "symptom", o: ["symptom", "remedy", "guardian", "statistics"], vi: "Mất vị giác là triệu chứng thường gặp của COVID-19." },
+  { s: "Antibiotics are used to treat a bacterial ______.", a: "infection", o: ["infection", "anatomy", "property", "diagnosis"], vi: "Thuốc kháng sinh được dùng để chữa nhiễm khuẩn." },
+  { s: "The temple is a ______ place, so visitors must remove their shoes.", a: "sacred", o: ["sacred", "rigorous", "oral", "widespread"], vi: "Ngôi đền là nơi linh thiêng nên du khách phải cởi giày." },
+  { s: "Cognitive behavioural ______ helps people change negative patterns of thinking.", a: "therapy", o: ["therapy", "colonization", "ailment", "statistics"], vi: "Liệu pháp nhận thức – hành vi giúp con người thay đổi lối suy nghĩ tiêu cực." },
+  { s: "Governments must work together to ______ climate change.", a: "combat", o: ["combat", "bury", "relieve", "instruct"], vi: "Các chính phủ phải chung tay chống biến đổi khí hậu." },
+  { s: "The doctor made a ______ of diabetes after reading the test results.", a: "diagnosis", o: ["diagnosis", "symptom", "therapy", "property"], vi: "Bác sĩ chẩn đoán bệnh tiểu đường sau khi đọc kết quả xét nghiệm." },
+  { s: "Smartphone use among teenagers is now ______.", a: "widespread", o: ["widespread", "sacred", "indigenous", "oral"], vi: "Việc sử dụng điện thoại thông minh ở thanh thiếu niên nay đã rất phổ biến." },
+  { s: "Researchers carried out ______ checks to make sure the data were accurate.", a: "rigorous", o: ["rigorous", "spiritual", "indigenous", "sacred"], vi: "Các nhà nghiên cứu kiểm tra kỹ lưỡng để đảm bảo dữ liệu chính xác." },
+  { s: "The kangaroo is ______ to Australia.", a: "indigenous", o: ["indigenous", "oral", "rigorous", "widespread"], vi: "Chuột túi là loài bản địa của Úc." },
+  { s: "Her success can ______ years of hard work.", a: "be attributed to", o: ["be attributed to", "incorporate", "combat", "instruct"], vi: "Thành công của cô ấy có được là nhờ nhiều năm làm việc chăm chỉ." }
+];
+
+const matchItems = [
+  { w: "oral", d: "Spoken rather than written; or connected with the mouth" },
+  { w: "anatomy", d: "The scientific study of the structure of the body" },
+  { w: "property", d: "A quality or characteristic that something has" },
+  { w: "guardian", d: "A person who protects something, or who is legally responsible for a child" },
+  { w: "bury", d: "To put a dead body or an object into the ground" },
+  { w: "instruct", d: "To tell someone to do something, or teach them how to do it" },
+  { w: "colonization", d: "The act of taking control of another country and settling there" },
+  { w: "statistics", d: "Numbers collected to give information about something" },
+  { w: "ailment", d: "An illness, usually not a serious one" },
+  { w: "clinic", d: "A place where people go for medical treatment or advice" }
+];
+
+const compSets = [
+  [ // Set 1
+    { w: "indigenous", s: "The ______ people of Australia have lived there for over 50,000 years.", vi: "Người bản địa Úc đã sống ở đó hơn 50.000 năm." },
+    { w: "oral", s: "Their history was passed down through ______ stories, not written books.", vi: "Lịch sử của họ được truyền lại qua những câu chuyện truyền miệng, không phải sách vở." },
+    { w: "spiritual", s: "For many tribes, illness has both a physical and a ______ cause.", vi: "Với nhiều bộ tộc, bệnh tật vừa có nguyên nhân thể chất vừa có nguyên nhân tâm linh." },
+    { w: "remedy", s: "Honey and lemon is a popular home ______ for a sore throat.", vi: "Mật ong và chanh là bài thuốc dân gian phổ biến chữa đau họng." },
+    { w: "relieve", s: "This cream will help ______ the itching.", vi: "Loại kem này sẽ giúp giảm ngứa." },
+    { w: "anatomy", s: "Medical students spend years studying human ______.", vi: "Sinh viên y dành nhiều năm học giải phẫu người." },
+    { w: "property", s: "Each plant has a special healing ______ that the elders know well.", vi: "Mỗi loài cây có một đặc tính chữa bệnh riêng mà các bậc cao niên đều biết rõ." },
+    { w: "symptom", s: "A high fever is a common ______ of flu.", vi: "Sốt cao là triệu chứng thường gặp của cúm." },
+    { w: "guardian", s: "Each village had an elder who acted as the ______ of traditional knowledge.", vi: "Mỗi làng có một bậc cao niên đóng vai trò người gìn giữ tri thức truyền thống." },
+    { w: "bury", s: "Some tribes ______ their dead with food and tools for the afterlife.", vi: "Một số bộ tộc chôn người chết cùng thức ăn và công cụ cho thế giới bên kia." }
+  ],
+  [ // Set 2
+    { w: "sacred", s: "The mountain is ______ to the local people, so climbing it is forbidden.", vi: "Ngọn núi linh thiêng với người dân địa phương nên việc leo núi bị cấm." },
+    { w: "infection", s: "Wash the cut carefully to prevent ______.", vi: "Hãy rửa vết cắt cẩn thận để tránh nhiễm trùng." },
+    { w: "poison", s: "Some frogs produce a deadly ______ through their skin.", vi: "Một số loài ếch tiết ra chất độc chết người qua da." },
+    { w: "bark", s: "The ______ of the willow tree contains a natural painkiller.", vi: "Vỏ cây liễu chứa một chất giảm đau tự nhiên." },
+    { w: "wound", s: "The soldier had a deep ______ on his leg.", vi: "Người lính có một vết thương sâu ở chân." },
+    { w: "instruct", s: "The doctor will ______ you to take one tablet twice a day.", vi: "Bác sĩ sẽ dặn bạn uống mỗi lần một viên, ngày hai lần." },
+    { w: "be attributed to", s: "The fall in deaths can ______ better hygiene.", vi: "Số ca tử vong giảm có thể là nhờ điều kiện vệ sinh tốt hơn." },
+    { w: "colonization", s: "European ______ changed the lives of native peoples forever.", vi: "Việc châu Âu xâm chiếm làm thuộc địa đã thay đổi vĩnh viễn cuộc sống của các dân tộc bản địa." },
+    { w: "combat", s: "New drugs are needed to ______ malaria.", vi: "Cần có thuốc mới để chống lại bệnh sốt rét." },
+    { w: "therapy", s: "After the accident, she needed months of physical ______.", vi: "Sau tai nạn, cô ấy cần nhiều tháng vật lý trị liệu." }
+  ],
+  [ // Set 3
+    { w: "statistics", s: "According to official ______, heart disease is the leading cause of death.", vi: "Theo số liệu thống kê chính thức, bệnh tim là nguyên nhân tử vong hàng đầu." },
+    { w: "ailment", s: "A cold is a minor ______ that usually goes away on its own.", vi: "Cảm lạnh là một bệnh vặt thường tự khỏi." },
+    { w: "rigorous", s: "New medicines must pass ______ tests before they are sold.", vi: "Thuốc mới phải vượt qua những thử nghiệm nghiêm ngặt trước khi được bán." },
+    { w: "clinic", s: "She works at a small health ______ in the village.", vi: "Cô ấy làm việc tại một trạm y tế nhỏ trong làng." },
+    { w: "incorporate", s: "Some hospitals now ______ traditional healing into modern treatment.", vi: "Một số bệnh viện hiện kết hợp phương pháp chữa bệnh truyền thống vào điều trị hiện đại." },
+    { w: "diagnosis", s: "Early ______ of cancer greatly improves the chances of survival.", vi: "Chẩn đoán sớm ung thư làm tăng đáng kể cơ hội sống sót." },
+    { w: "widespread", s: "The use of mobile phones is now ______, even in rural areas.", vi: "Việc sử dụng điện thoại di động nay đã phổ biến, kể cả ở nông thôn." },
+    { w: "guardian", s: "A child's legal ______ must sign the consent form.", vi: "Người giám hộ hợp pháp của trẻ phải ký vào giấy đồng ý." },
+    { w: "bark", s: "Deer often eat the ______ of young trees in winter.", vi: "Hươu thường ăn vỏ cây non vào mùa đông." },
+    { w: "relieve", s: "Gentle massage can ______ back pain.", vi: "Xoa bóp nhẹ nhàng có thể làm dịu cơn đau lưng." }
+  ],
+  [ // Set 4 – Traditional medicine
+    { w: "indigenous", s: "Many ______ communities still rely on plants for healing.", vi: "Nhiều cộng đồng bản địa vẫn dựa vào cây cỏ để chữa bệnh." },
+    { w: "remedy", s: "Tea made from the leaves was a traditional ______ for fever.", vi: "Trà nấu từ lá cây là một bài thuốc cổ truyền chữa sốt." },
+    { w: "spiritual", s: "Healers believed that good health required ______ balance as well as a strong body.", vi: "Các thầy lang tin rằng sức khỏe tốt cần sự cân bằng tinh thần lẫn một cơ thể khỏe mạnh." },
+    { w: "symptom", s: "Coughing is often an early ______ of the disease.", vi: "Ho thường là triệu chứng ban đầu của căn bệnh." },
+    { w: "wound", s: "Crushed leaves were placed on an open ______ to stop the bleeding.", vi: "Lá giã nát được đắp lên vết thương hở để cầm máu." },
+    { w: "poison", s: "Hunters dipped their arrows in ______ taken from plants.", vi: "Thợ săn nhúng mũi tên vào chất độc lấy từ cây cỏ." },
+    { w: "colonization", s: "After ______, many traditional practices were banned by the new rulers.", vi: "Sau khi bị thuộc địa hóa, nhiều tập tục truyền thống bị chính quyền mới cấm." },
+    { w: "be attributed to", s: "The plant's healing power may ______ its high vitamin C content.", vi: "Khả năng chữa bệnh của loài cây có thể là nhờ hàm lượng vitamin C cao." },
+    { w: "incorporate", s: "Doctors are now trying to ______ this ancient knowledge into modern medicine.", vi: "Các bác sĩ đang cố gắng đưa tri thức cổ xưa này vào y học hiện đại." },
+    { w: "widespread", s: "Today, interest in traditional medicine is ______ across the world.", vi: "Ngày nay, sự quan tâm đến y học cổ truyền đã lan rộng khắp thế giới." }
+  ]
+];
+
+// ======================== HELPERS ========================
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
+  return arr;
+}
+let audioCtx = null;
+function playSound(ok) {
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.type = ok ? 'sine' : 'triangle';
+    osc.frequency.value = ok ? 880 : 300;
+    const now = audioCtx.currentTime;
+    gain.gain.setValueAtTime(ok ? 0.18 : 0.14, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+    osc.start(now); osc.stop(now + 0.36);
+  } catch (e) {}
+}
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-GB'; u.rate = 0.9;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+function miniInfo(x) {
+  return `<b>${x.w}</b> <span class="pos">${x.pos}</span> ${x.ipa} · ${x.vi} · <i>≈ ${x.syn.join(', ')}</i>`;
+}
+function head(title, desc, scoreText, withCheck) {
+  return `<div class="pane-head"><div><div class="pane-title">${title}</div><div class="pane-desc">${desc}</div></div>
+    <div class="actions"><span class="score" data-score>${scoreText}</span>
+    ${withCheck ? '<button class="btn primary" data-check><i class="fas fa-check"></i> Kiểm tra</button>' : ''}
+    <button class="btn" data-reset><i class="fas fa-redo"></i> Làm lại</button></div></div>`;
+}
+
+// ======================== LEARN ========================
+function buildLearn() {
+  return `<div class="pane-head"><div><div class="pane-title">Học từ vựng</div>
+      <div class="pane-desc">Nghĩa, IPA, cách dùng và ví dụ cho ${W.length} từ. Bấm biểu tượng loa để nghe phát âm.</div></div>
+      <input class="search" id="vocabSearch" placeholder="🔍 Tìm từ hoặc nghĩa tiếng Việt..."></div>
+    <div class="vocab-grid">${W.map(x => `
+      <div class="card" data-search="${(x.w + ' ' + x.vi).toLowerCase()}">
+        <div class="vc-head"><span class="vc-num">${String(x.i + 1).padStart(2, '0')}</span><span class="vc-word">${x.w}</span><span class="pos">${x.pos}</span>
+          <span class="vc-ipa">${x.ipa}</span><button class="say" data-say="w${x.i}" title="Nghe phát âm"><i class="fas fa-volume-up"></i></button></div>
+        <div class="vc-vi">${x.vi}</div>
+        <div class="vc-def">${x.def}</div>
+        <div class="vc-label">Cách dùng</div>
+        <ul class="vc-usage">${x.usage.map(u => `<li>${u}</li>`).join('')}</ul>
+        <div class="vc-label">Ví dụ</div>
+        ${x.ex.map((e, j) => `<div class="vc-ex">${e.en}<button class="say small" data-say="e${x.i}-${j}" title="Nghe câu"><i class="fas fa-volume-up"></i></button><div class="vc-ex-vi">${e.vi}</div></div>`).join('')}
+        <div class="vc-syn">Đồng nghĩa: ${x.syn.map(s => `<span>${s}</span>`).join('')}</div>
+        ${x.note ? `<div class="vc-note">💡 ${x.note}</div>` : ''}
+      </div>`).join('')}</div>`;
+}
+function initLearn(pane) {
+  const input = pane.querySelector('#vocabSearch');
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    pane.querySelectorAll('.card').forEach(c => { c.style.display = c.dataset.search.includes(q) ? '' : 'none'; });
+  });
+}
+
+// ======================== MCQ (shared) ========================
+const KEYS = ['A', 'B', 'C', 'D'];
+function optsHtml(list) {
+  return `<div class="opts">${list.map((o, i) => `<button class="opt" data-o="${o.v}"><span class="key">${KEYS[i]}</span><span>${o.t}</span></button>`).join('')}</div>`;
+}
+function initMcq(pane, total, feedback) {
+  let score = 0, done = 0;
+  const scoreEl = pane.querySelector('[data-score]');
+  pane.querySelectorAll('.q').forEach(q => {
+    const btns = q.querySelectorAll('.opt');
+    btns.forEach(btn => btn.addEventListener('click', () => {
+      if (q.classList.contains('done')) return;
+      q.classList.add('done');
+      const ok = btn.dataset.o === q.dataset.ans;
+      btn.classList.add(ok ? 'right' : 'wrong');
+      if (!ok) btns.forEach(b => { if (b.dataset.o === q.dataset.ans) b.classList.add('right'); });
+      done++; if (ok) score++;
+      scoreEl.textContent = `Đúng ${score}/${total}` + (done === total ? ' 🎉' : '');
+      playSound(ok);
+      const fb = document.createElement('div');
+      fb.className = 'fb ' + (ok ? 'ok' : 'no');
+      fb.innerHTML = feedback(q, ok);
+      q.appendChild(fb);
+    }));
+  });
+}
+
+// 1) Definitions
+function buildMcqDef() {
+  const order = shuffle(W.map(x => x.i));
+  return head('Chọn nghĩa đúng', 'Chọn định nghĩa tiếng Anh đúng cho mỗi từ. Mỗi câu chỉ được chọn một lần.', `Đúng 0/${W.length}`) +
+    `<div class="q-list">` + order.map((wi, n) => {
+      const x = W[wi];
+      const others = shuffle(W.filter(y => y.i !== wi && !(x.fam && y.fam === x.fam))).slice(0, 3).map(y => y.i);
+      const opts = shuffle([wi, ...others]).map(o => ({ v: o, t: W[o].def }));
+      return `<div class="q" data-ans="${wi}"><div class="q-text"><span class="q-num">${n + 1}.</span>${x.w} <span class="pos">${x.pos}</span></div>${optsHtml(opts)}</div>`;
+    }).join('') + `</div>`;
+}
+function fbDef(q, ok) {
+  const x = W[+q.dataset.ans];
+  return (ok ? '✅ Chính xác! ' : '❌ Chưa đúng. ') + miniInfo(x) + `<br>📝 ${x.ex[0].en} <i>(${x.ex[0].vi})</i>`;
+}
+
+// 2) Choose the word
+function buildMcqFill() {
+  return head('Chọn từ phù hợp', 'Chọn từ đúng để hoàn thành câu. Tất cả đáp án đều giữ nguyên dạng gốc, không cần chia.', `Đúng 0/${fillItems.length}`) +
+    `<div class="q-list">` + fillItems.map((it, k) => `<div class="q" data-ans="${it.a}" data-k="${k}">
+        <div class="q-text"><span class="q-num">${k + 1}.</span>${it.s.replace('______', '<span class="gap">&nbsp;</span>')}</div>
+        ${optsHtml(shuffle([...it.o]).map(o => ({ v: o, t: o })))}</div>`).join('') + `</div>`;
+}
+function fbFill(q, ok) {
+  const it = fillItems[+q.dataset.k];
+  const g = q.querySelector('.gap');
+  g.textContent = it.a; g.classList.add('filled');
+  return (ok ? '✅ Chính xác! ' : `❌ Đáp án đúng: <b>${it.a}</b>. `) + `${it.vi}<br>${miniInfo(MAP[it.a])}`;
+}
+
+// ======================== FILL-IN (shared) ========================
+const SLOT = '<button class="slot empty" type="button">…</button>';
+function bankHtml(words) {
+  return `<div class="bank"><div class="bank-label"><i class="fas fa-hand-pointer"></i> Từ cho sẵn — kéo thả vào ô trống</div><div class="chips">${words.map(w => `<button class="chip" type="button" data-w="${w}">${w}</button>`).join('')}</div></div>`;
+}
+function initFill(pane, explain) {
+  const items = [...pane.querySelectorAll('.item')];
+  const slots = items.map(it => it.querySelector('.slot'));
+  const chips = [...pane.querySelectorAll('.chip')];
+  const bank = pane.querySelector('.bank');
+  const scoreEl = pane.querySelector('[data-score]');
+  const checkBtn = pane.querySelector('[data-check]');
+  const total = items.length;
+  let checked = false, drag = null;
+
+  const chipOf = w => chips.find(c => c.dataset.w === w);
+  function progress() { scoreEl.textContent = `Đã điền ${slots.filter(s => s.dataset.w).length}/${total}`; }
+  function setSlot(s, w) {
+    if (w) { s.dataset.w = w; s.textContent = w; s.classList.remove('empty'); }
+    else { delete s.dataset.w; s.textContent = '…'; s.classList.add('empty'); }
+  }
+  function clear(s) {
+    const w = s.dataset.w; if (!w) return;
+    chipOf(w).classList.remove('used'); setSlot(s, null); progress();
+  }
+  function put(slot, w, from) {
+    if (slot === from) return;
+    const prev = slot.dataset.w;
+    if (from) setSlot(from, prev || null);          // kéo từ ô này sang ô khác → đổi chỗ
+    else { chipOf(w).classList.add('used'); if (prev) chipOf(prev).classList.remove('used'); }
+    setSlot(slot, w);
+    slot.classList.add('pop'); setTimeout(() => slot.classList.remove('pop'), 250);
+    progress();
+  }
+
+  // ---------- Pointer drag (chuột + cảm ứng) ----------
+  function startDrag(e, word, from, src) {
+    if (checked || e.button > 0) return;
+    e.preventDefault();
+    drag = { word, from, src, id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, moved: false, ghost: null, over: null, armUp: false, raf: 0 };
+    window.addEventListener('pointermove', onMove, { passive: false });
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onCancel);
+    window.addEventListener('touchmove', stopScroll, { passive: false });
+  }
+  function stopScroll(e) { if (drag) e.preventDefault(); }
+  function slotAt(x, y) {
+    if (checked) return null;
+    const el = document.elementFromPoint(x, y);
+    const slot = el && el.closest('.slot');
+    if (slot && pane.contains(slot)) return slot;
+    // dung sai: chấp nhận thả gần ô trống (trong 14px)
+    const pad = 14;
+    for (const s of slots) {
+      const r = s.getBoundingClientRect();
+      if (x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad) return s;
+    }
+    return null;
+  }
+  function hitTest() {
+    const tgt = slotAt(drag.x, drag.y);
+    if (drag.over !== tgt) {
+      if (drag.over) drag.over.classList.remove('over');
+      drag.over = tgt;
+      if (tgt) tgt.classList.add('over');
+    }
+  }
+  function loop(ts) {
+    if (!drag || !drag.moved) return;
+    const bankBottom = bank.getBoundingClientRect().bottom;
+    if (drag.y > bankBottom + 80) drag.armUp = true;
+    const edge = 50;
+    let dir = 0;
+    if (drag.y > window.innerHeight - edge) dir = 1;
+    else if (drag.armUp && drag.y > bankBottom - 6 && drag.y < bankBottom + edge) dir = -1;
+    if (dir) {
+      if (!drag.edgeSince) drag.edgeSince = ts;
+      // Đang trỏ vào ô trống → giữ yên 0,5 giây mới cuộn (để thả được vào ô sát mép)
+      const wait = drag.over ? 500 : 0;
+      if (ts - drag.edgeSince >= wait) {
+        const depth = dir > 0 ? drag.y - (window.innerHeight - edge) : bankBottom + edge - drag.y;
+        window.scrollBy(0, dir * Math.min(16, Math.ceil(depth / 3) + 3));
+        hitTest();
+      }
+    } else drag.edgeSince = 0;
+    drag.raf = requestAnimationFrame(loop);
+  }
+  function onMove(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    e.preventDefault();
+    drag.x = e.clientX; drag.y = e.clientY;
+    if (!drag.moved) {
+      if (Math.hypot(drag.x - drag.x0, drag.y - drag.y0) < 6) return;
+      drag.moved = true;
+      drag.ghost = document.createElement('div');
+      drag.ghost.className = 'ghost';
+      drag.ghost.textContent = drag.word;
+      document.body.appendChild(drag.ghost);
+      drag.src.classList.add('dragging');
+      document.body.classList.add('is-dragging');
+      drag.raf = requestAnimationFrame(loop);
+    }
+    drag.ghost.style.transform = `translate(${drag.x}px, ${drag.y}px) translate(-50%, -130%)`;
+    hitTest();
+  }
+  function end() {
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onCancel);
+    window.removeEventListener('touchmove', stopScroll);
+    if (drag) {
+      cancelAnimationFrame(drag.raf);
+      if (drag.ghost) drag.ghost.remove();
+      if (drag.over) drag.over.classList.remove('over');
+      drag.src.classList.remove('dragging');
+    }
+    document.body.classList.remove('is-dragging');
+    drag = null;
+  }
+  function onUp(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (drag.moved) { drag.x = e.clientX; drag.y = e.clientY; hitTest(); }
+    const { word, from, moved, over } = drag;
+    if (!moved) { if (from) clear(from); }            // chạm vào ô đã điền → trả từ về hộp
+    else if (over) put(over, word, from);
+    else if (from) clear(from);                       // kéo từ đã điền ra ngoài → trả về hộp
+    end();
+  }
+  function onCancel() { end(); }
+
+  const blockTouch = el => el.addEventListener('touchstart', e => {
+    if (!checked && !el.classList.contains('used') && (el.classList.contains('chip') || el.dataset.w)) e.preventDefault();
+  }, { passive: false });
+  chips.forEach(blockTouch); slots.forEach(blockTouch);
+  chips.forEach(c => c.addEventListener('pointerdown', e => {
+    if (c.classList.contains('used')) return;
+    startDrag(e, c.dataset.w, null, c);
+  }));
+  slots.forEach(s => s.addEventListener('pointerdown', e => {
+    if (!s.dataset.w) return;
+    startDrag(e, s.dataset.w, s, s);
+  }));
+
+  checkBtn.addEventListener('click', () => {
+    if (checked) return;
+    checked = true;
+    pane.classList.add('checked');
+    let sc = 0;
+    items.forEach((it, i) => {
+      const s = slots[i];
+      if (s.dataset.w === it.dataset.exp) { sc++; s.classList.add('right'); }
+      else {
+        s.classList.add('wrong');
+        if (!s.dataset.w) { s.textContent = '(trống)'; s.classList.remove('empty'); }
+        s.insertAdjacentHTML('afterend', `<span class="fix">→ ${it.dataset.exp}</span>`);
+      }
+      const d = document.createElement('div');
+      d.className = 'expl'; d.innerHTML = explain(it);
+      it.appendChild(d);
+    });
+    scoreEl.textContent = `Đúng ${sc}/${total}`;
+    checkBtn.disabled = true;
+    playSound(sc >= total * 0.7);
+    const r = pane.querySelector('.result');
+    r.style.display = 'block';
+    r.className = 'result ' + (sc >= total * 0.7 ? 'good' : 'mid');
+    r.innerHTML = sc === total ? '🎉 Xuất sắc! Bạn làm đúng tất cả.'
+      : sc >= total * 0.7 ? `👍 Tốt lắm: ${sc}/${total}. Xem lại các câu sai ở trên rồi bấm “Làm lại” để luyện thêm.`
+      : `💪 Bạn đúng ${sc}/${total}. Đọc phần giải thích dưới mỗi câu, rồi bấm “Làm lại” để thử lần nữa.`;
+  });
+}
+const FILL_DESC = '<b>Kéo</b> từ trong hộp “Từ cho sẵn” và <b>thả</b> vào ô trống — hộp từ luôn hiện phía trên khi bạn cuộn xuống. Kéo từ đã điền sang ô khác để đổi chỗ; kéo ra ngoài hoặc chạm vào nó để trả lại. Điền nguyên dạng, không cần chia. Xong thì bấm <b>Kiểm tra</b>.';
+
+// 3) Matching
+function buildMatching() {
+  const rows = shuffle([...matchItems]);
+  return head('Nối từ với nghĩa', FILL_DESC, `Đã điền 0/${rows.length}`, true) +
+    bankHtml(shuffle(rows.map(r => r.w))) +
+    `<div class="items">` + rows.map((r, n) => `<div class="item" data-exp="${r.w}">
+        <div class="item-line"><span class="item-num">${n + 1}</span><div class="item-body">${SLOT} <span class="def">= ${r.d}</span></div></div></div>`).join('') +
+    `</div><div class="result"></div>`;
+}
+
+// 4) Completion sets
+function buildComp(si) {
+  const set = compSets[si];
+  const order = shuffle(set.map((_, k) => k));
+  return head(`Điền từ – Bộ ${si + 1}`, FILL_DESC, `Đã điền 0/${set.length}`, true) +
+    bankHtml(shuffle(set.map(it => it.w))) +
+    `<div class="items">` + order.map((k, n) => `<div class="item" data-exp="${set[k].w}" data-k="${k}">
+        <div class="item-line"><span class="item-num">${n + 1}</span><div class="item-body">${set[k].s.replace('______', SLOT)}</div></div></div>`).join('') +
+    `</div><div class="result"></div>`;
+}
+const explainComp = si => it => `${miniInfo(MAP[it.dataset.exp])}<br>🇻🇳 ${compSets[si][+it.dataset.k].vi}`;
+
+// ======================== RENDER & TABS ========================
+const builders = {
+  learn:    { html: buildLearn, init: initLearn },
+  mcqDef:   { html: buildMcqDef, init: p => initMcq(p, W.length, fbDef) },
+  mcqFill:  { html: buildMcqFill, init: p => initMcq(p, fillItems.length, fbFill) },
+  matching: { html: buildMatching, init: p => initFill(p, it => miniInfo(MAP[it.dataset.exp])) },
+  comp1:    { html: () => buildComp(0), init: p => initFill(p, explainComp(0)) },
+  comp2:    { html: () => buildComp(1), init: p => initFill(p, explainComp(1)) },
+  comp3:    { html: () => buildComp(2), init: p => initFill(p, explainComp(2)) },
+  comp4:    { html: () => buildComp(3), init: p => initFill(p, explainComp(3)) }
+};
+const main = document.getElementById('main');
+let currentTab = 'learn';
+function renderPane(id) {
+  const pane = document.getElementById(id + 'Pane');
+  pane.innerHTML = builders[id].html();
+  builders[id].init(pane);
+}
+function showPane(id) {
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('active', p.id === id + 'Pane'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === id));
+  currentTab = id;
+}
+function setStick() { document.documentElement.style.setProperty('--stick', (document.querySelector('.top').offsetHeight + 10) + 'px'); }
+
+main.innerHTML = Object.keys(builders).map(id => `<section id="${id}Pane" class="pane"></section>`).join('');
+Object.keys(builders).forEach(renderPane);
+showPane(currentTab);
+setStick();
+window.addEventListener('resize', setStick);
+
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  showPane(t.dataset.tab);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}));
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-reset]')) { renderPane(currentTab); return; }
+  const say = e.target.closest('.say');
+  if (say) {
+    const k = say.dataset.say;
+    if (k[0] === 'w') speak(W[+k.slice(1)].w);
+    else { const [i, j] = k.slice(1).split('-').map(Number); speak(W[i].ex[j].en); }
+  }
+});
+</script>
+</body>
+</html>
